@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode for Tailwind v4 */
+@variant dark (&:where(.dark, .dark *));
+
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Optional: Smooth transition when toggling dark mode */
+body, header, aside, div, table, th, td, input, select {
+  transition-colors: 150ms ease-in-out;
+}
+
+/* --- React DatePicker Dark Mode Overrides --- */
+.dark .react-datepicker {
+  background-color: #1f2937; /* Tailwind gray-800 */
+  border-color: #374151; /* Tailwind gray-700 */
+  font-family: inherit;
+  color: #f3f4f6;
+}
+
+.dark .react-datepicker__header {
+  background-color: #111827; /* Tailwind gray-900 */
+  border-bottom-color: #374151;
+}
+
+.dark .react-datepicker__current-month, 
+.dark .react-datepicker-time__header,
+.dark .react-datepicker__day-name, 
+.dark .react-datepicker__day {
+  color: #f3f4f6 !important; /* Force text to light gray */
+}
+
+/* FIX: Ensure hover background is dark and text stays visible */
+.dark .react-datepicker__day:hover,
+.dark .react-datepicker__month-text:hover,
+.dark .react-datepicker__quarter-text:hover,
+.dark .react-datepicker__year-text:hover {
+  background-color: #374151 !important; /* Tailwind gray-700 */
+  color: #ffffff !important;
+}
+
+/* Selected Date */
+.dark .react-datepicker__day--selected,
+.dark .react-datepicker__day--keyboard-selected {
+  background-color: #2563eb !important; /* Tailwind blue-600 */
+  color: #ffffff !important;
+}
+
+/* Disabled or out-of-month days */
+.dark .react-datepicker__day--outside-month {
+  color: #6b7280 !important; /* Tailwind gray-500 */
+}
